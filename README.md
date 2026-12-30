@@ -75,7 +75,7 @@ No command-line experience required—let the AI walk you through everything.
 
 1. **Create a new repo** via GitHub's **"Use this template"** button—or clone manually into a fresh folder, delete `.template_sentinel`, and re-initialize git:
    ```bash
-   git clone <this-repo-url> my-new-game
+   git clone https://github.com/sanjsanj/godot-gemini-antigravity my-new-game
    cd my-new-game
    rm -rf .git .template_sentinel
    git init -b main
