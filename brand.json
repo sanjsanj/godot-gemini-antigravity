@@ -1,0 +1,22 @@
+{
+  "title": "Untitled Game",
+  "subtitle": "An Indie Game",
+  "slug": "untitled-game",
+  "studio": "Your Studio",
+  "support_email": "support@example.com",
+  "website": "https://example.com",
+  "save_filename": "untitled_game_save.json",
+  "palette": {
+    "background": "#060B14",
+    "surface": "#0F172A",
+    "primary": "#38BDF8",
+    "accent": "#FFE06B",
+    "success": "#6EE7B7",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8"
+  },
+  "steam": {
+    "full_app_id": 480,
+    "demo_app_id": 480
+  }
+}

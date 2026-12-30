@@ -1,0 +1,12 @@
+.godot/
+builds/
+raw_videos/
+*.tmp
+__pycache__/
+*.pyc
+steam_appid.txt
+steam/generated/
+/*.exe
+/*.dll
+/*.pck
+~*.dll

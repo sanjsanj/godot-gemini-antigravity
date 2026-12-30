@@ -1,0 +1,4 @@
+TEMPLATE_REPO=godot-template
+DO NOT customize a specific game inside this folder.
+Clone/copy this repository into a new folder (<new-game-slug>), delete this file, and re-initialize git before filling out SEED.md or brand.json.
+After updating this template, ask whether to cascade the changes into other project folders based on this template.
