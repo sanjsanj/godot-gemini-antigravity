@@ -25,11 +25,16 @@ python tools/capture_screenshots.py       # Windowed GPU screenshots (--preset 1
 
 1. **Strict `Variant` Typing:** Never use `:=` on untyped `Dictionary`/`Array` lookups, `wrap(...)` (use `wrapi(...)`), or untyped `Node` returns; pass typed `Array[T]` variables to typed `.call()` targets.
 2. **Dynamic `Control`s & Z-Index:** Always use `set_anchors_and_offsets_preset(...)` (never `set_anchors_preset(...)`), and set explicit `z_as_relative = false` (`>=20` popups, `>=40` modals, `>=100` boot).
-3. **Focus Graph:** Never `queue_free()` a focused button in `focus_entered`; call `remove_child(c)` before `c.queue_free()` on grid rebuilds; wire symmetric 4-way `focus_neighbor_*` checking parent visibility; guard `_unhandled_input`/`_process`/`queue_redraw` with `if not visible: return`.
+3. **Focus Graph:** Bind `JOY_BUTTON_A`/`B` -> `ui_accept`/`ui_cancel` at startup. Never `queue_free()` a focused button in `focus_entered`; call `remove_child(c)` before `c.queue_free()` on grid rebuilds; wire symmetric 4-way `focus_neighbor_*` checking parent visibility; guard `_unhandled_input`/`_process`/`queue_redraw` with `if not visible: return`.
 4. **Headless `--script` Autoloads:** Standalone `--script` runs before autoload globals bind — guard with `is_inside_tree()` and use `get_node_or_null("/root/...")`.
 5. **Portable GLSL ES:** Always pass ascending `smoothstep(low, high, x)` (`1.0 - smoothstep(...)` to invert), share one `const int` for loop bounds and normalizers, remember `FRAGCOORD.y = 0` is top of screen, and use `3×3` neighbor loops + `floor()` polar bins.
 6. **Spacewar (`480`) Safety:** Keep `config/steam_enable_in_editor=false` and never leave `steam_appid.txt` in the repo root during local controller testing.
 
 ## 3. Seed-to-Plans & Playtest-to-Polish
 - **Bootstrap:** `SEED.md` → sync `brand.json`, `project.godot`, `AGENTS.md`, `docs/ARCHITECTURE.md` → author Plans `001`–`004` → queue compatible plans in `plans/HANDOFF.md`.
-- **Triage:** Group `PLAYTEST_NOTES.md` bullets into small `plans/<num>-<slug>.md` specs, queue in `plans/HANDOFF.md`, park long-term ideas in `docs/RELEASE_TODO.md`, and archive triaged notes to `## Triaged Archive`.
+- **Triage:** Group `PLAYTEST_NOTES.md` bullets into small `plans/<num>-<slug>.md` specs, queue in `plans/HANDOFF.md`, park long-term ideas in `plans/ROADMAP.md`, and archive triaged notes to `## Triaged Archive`.
+
+## 4. Token-Light Execution
+- **Mechanical Multi-File Sweeps:** For repetitive edits across `>= 6` files (stylebox/token sweeps, bulk renames), run a short verified Python script in 1 command instead of reading/editing files one by one.
+- **Bounded Discovery & Search:** Delegate broad discovery to a `research` subagent returning `path:line` pointers only. Never pipe PowerShell `Select-String` into `Format-Table -Wrap`; emit compact `path:line: text` capped with `Select-Object -First 40`.
+- **Subagent Screenshot QA:** Inspect only changed `builds/screenshots/` via a disposable subagent (`medium` res unless debugging a flaw) so PNGs stay out of main chat context.

@@ -4,6 +4,7 @@ raw_videos/
 *.tmp
 __pycache__/
 *.pyc
+export_credentials.cfg
 steam_appid.txt
 steam/generated/
 /*.exe

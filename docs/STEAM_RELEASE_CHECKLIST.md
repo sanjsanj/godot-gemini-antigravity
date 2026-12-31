@@ -7,7 +7,7 @@
 - [ ] Configure Steam Input / Controller support (Xbox, DualSense, Steam Deck verified layout).
 
 ## 2. Build & Export Hygiene
-- [ ] Ensure `config/steam_enable_in_editor=false` in `project.godot` and no `steam_appid.txt` is committed.
+- [ ] Ensure `config/steam_enable_in_editor=false` in `project.godot` and neither `steam_appid.txt` nor `export_credentials.cfg` is committed (tracking `export_presets.cfg` is safe).
 - [ ] Exclude `tests/*`, `tools/*`, `steam/*`, `builds/*`, `docs/*`, `plans/*`, `raw_videos/*`, `SEED.md`, and `PLAYTEST_NOTES.md` from all export presets.
 - [ ] Disable `debug/export_console_wrapper=0` on release desktop presets.
 - [ ] Bundle `THIRD_PARTY_NOTICES.txt` (including fonts/libraries) in release exports.

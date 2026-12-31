@@ -133,8 +133,8 @@ python tools/build_brand_assets.py
 - [`PLAYTEST_NOTES.md`](PLAYTEST_NOTES.md) — Raw playtest scratchpad for automated triage into polish plans.
 - [`AGENTS.md`](AGENTS.md) — Universal Godot 4.8, controller-first, and workflow guardrails.
 - [`brand.json`](brand.json) — Single source of truth for title, palette, save filename, and Steam AppIDs.
-- [`plans/`](plans/README.md) — Numbered task plans, `HANDOFF.md` queue, and `decisions/` ADRs.
-- [`docs/`](docs/README.md) — Living architecture, Godot gotchas, release todo, and Steam launch checklist.
+- [`plans/`](plans/README.md) — Numbered task plans, `ROADMAP.md`, `HANDOFF.md` queue, and `decisions/` ADRs.
+- [`docs/`](docs/README.md) — Living architecture, Godot gotchas, and Steam launch checklist.
 - [`tests/`](tests/) — Headless unit tests (`run_tests.gd`), BFS focus-graph & copy-hygiene tests (`test_focus_graph.tscn`), and GPU screenshot harness (`capture_screenshots.tscn`).
 - [`tools/`](tools/) — Python verification, screenshot, and programmatic brand asset scripts.
 

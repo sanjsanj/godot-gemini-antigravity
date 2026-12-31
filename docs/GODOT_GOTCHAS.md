@@ -5,6 +5,7 @@ On-demand technical reference for verified engine, UI focus, shader, save, and S
 ## 1. GDScript 4.8 & Headless Testing
 - **Strict Type Inference on `Variant`:** Never use `:=` on untyped `Dictionary`/`Array` lookups, `wrap(...)` (returns `Variant` — use `wrapi(...)` for ints), or untyped `Node` calls. Annotate types explicitly, and pass typed `Array[T]` variables to typed `.call()` targets.
 - **Headless `--script` Autoloads:** Standalone `--script` runs before `project.godot` autoload identifiers bind. Inside unit-tested autoloads, guard peer lookups with `is_inside_tree()` and `get_node_or_null("/root/...")`.
+- **`XMLParser` CDATA Error:** In Godot 4.8, calling `XMLParser.get_node_data()` on `NODE_CDATA` emits `ERROR: Condition "node_type != NODE_TEXT" is true` (and malformed XML/RSS can emit engine errors). For simple XML/RSS extraction, prefer a bounded `RegEx` tag + `<![CDATA[...]]>` parser so malformed feeds never fail `run_tests.py`.
 - **Sequential Windows Runs:** Run `--import`, `--script`, `test_focus_graph.tscn`, and `--quit` sequentially (never concurrently) to avoid GodotSteam DLL file locks. Always use `python tools/run_tests.py`.
 - **Test Hygiene:** Reuse shared fixtures in `tests/run_tests.gd`, never add tautological `_assert_true(true)` checks, and never write to real `user://save.json` (or `brand.json` `save_filename`).
 
