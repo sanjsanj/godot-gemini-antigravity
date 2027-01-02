@@ -30,6 +30,7 @@ Before designing or building non-trivial plumbing from scratch (e.g., dialogue s
 ## Workflows
 1. **Seed → Vertical Slice (`SEED.md`):** Read `SEED.md`, populate `brand.json`, `project.godot`, `AGENTS.md`, and `docs/ARCHITECTURE.md`, and queue Plans `001`–`004` (greybox core loop + minimal UI + tests) leading up to **Gate 1 (5-minute human playtest)**.
 2. **Playtest → Polish Batch (`PLAYTEST_NOTES.md`):** Group untriaged playtest bullets by layer/risk into small numbered polish plans, queue compatible plans in `HANDOFF.md`, move backlog ideas to `plans/ROADMAP.md`, and move triaged bullets to `## Triaged Archive` with plan numbers.
+3. **Build → Review & "Also Consider" Triage (`HANDOFF.md`):** When Antigravity IDE finishes an Active Batch, it rolls any out-of-scope **"Also Consider"** observations (edge cases, polish opportunities, UX tweaks, tech debt, or follow-up risks spotted during implementation) into `## Review Notes` in [`HANDOFF.md`](HANDOFF.md) tagged `Also Consider (AG):` before setting `READY_FOR_REVIEW`. During review, the Planner explicitly triages every `Also Consider (AG):` item into one of four dispositions—**fix now** (`NEEDS_FIX` or new numbered plan), **defer** (`plans/ROADMAP.md`), **document** (`AGENTS.md` / `docs/GODOT_GOTCHAS.md` / ADR), or **dismiss** (brief reason)—and clears resolved notes so `HANDOFF.md` stays under `3 KB`.
 
 ## Task Plan Template
 

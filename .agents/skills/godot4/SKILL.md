@@ -33,6 +33,7 @@ python tools/capture_screenshots.py       # Windowed GPU screenshots (--preset 1
 ## 3. Seed-to-Plans & Playtest-to-Polish
 - **Bootstrap:** `SEED.md` → sync `brand.json`, `project.godot`, `AGENTS.md`, `docs/ARCHITECTURE.md` → author Plans `001`–`004` → queue compatible plans in `plans/HANDOFF.md`.
 - **Triage:** Group `PLAYTEST_NOTES.md` bullets into small `plans/<num>-<slug>.md` specs, queue in `plans/HANDOFF.md`, park long-term ideas in `plans/ROADMAP.md`, and archive triaged notes to `## Triaged Archive`.
+- **Review & "Also Consider" Loop:** On batch completion, roll AG's out-of-scope **"Also Consider"** observations into `plans/HANDOFF.md` → `## Review Notes` (`Also Consider (AG): ...`) before `READY_FOR_REVIEW`. During review, the Planner triages every item (`NEEDS_FIX`/new plan, `plans/ROADMAP.md`, docs/gotchas, or dismiss) and clears resolved notes.
 
 ## 4. Token-Light Execution
 - **Mechanical Multi-File Sweeps:** For repetitive edits across `>= 6` files (stylebox/token sweeps, bulk renames), run a short verified Python script in 1 command instead of reading/editing files one by one.
