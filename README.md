@@ -180,6 +180,16 @@ python tools/build_brand_assets.py
 
 ---
 
+## Contributing, Feedback & Showcase
+
+This template is actively evolving, and community input makes it better for everyone:
+
+- **Feedback & ideas:** Hit a rough edge, a Godot 4.8 gotcha, or a workflow snag? Open an **Issue** or start a **Discussion** on this repo to let us know.
+- **Contributions:** Pull requests are welcome—whether it's improving the test/screenshot scripts, adding adapters for other AI coding tools, or tightening the docs.
+- **Built something with this?** Send us your project! Drop a link to your game, prototype, Steam page, itch.io page, or devlog in **Discussions** or an **Issue**—we'd love to check it out and feature community projects here.
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE). Use it freely for personal, jam, or commercial games.
