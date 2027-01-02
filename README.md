@@ -95,6 +95,46 @@ No command-line experience required—let the AI walk you through everything.
 
 ---
 
+### Track C: Adopting into an Existing Game
+
+Already have a Godot 4 project in progress? You don't need to start over or restructure your folders—the workflow, guardrails, and test runners drop in alongside your existing code:
+
+1. **Copy only the scaffolding into your repo root:**
+   - **Copy:** `AGENTS.md`, `.agents/`, `.github/`, `plans/`, `docs/`, `tools/`, `tests/`, `brand.json`, `PLAYTEST_NOTES.md`, `GIT_WORKFLOW.md` (and `steam/` if targeting Steam).
+   - **Skip:** `.template_sentinel`, `project.godot`, `icon.svg`, and `src/` so you don't overwrite your game.
+2. **Point the test harnesses to your actual scenes:**
+   - Update `res://src/ui/Main.tscn` in [`tests/test_focus_graph.gd`](tests/test_focus_graph.gd) and [`tests/capture_screenshots.gd`](tests/capture_screenshots.gd) to load your game's real main menu or gameplay scenes.
+3. **Backfill docs from your existing code (skip `SEED.md`):**
+   - Fill in `brand.json` with your game's title, slug, and existing save filename, then tell your Planner AI:
+     > *"Scan this repository and backfill `AGENTS.md` (Design Invariants) and `docs/ARCHITECTURE.md` from what's already built. Do not overwrite existing game code."*
+4. **Establish a green baseline:**
+   - Run `python tools/run_tests.py`. Because the runner fails loudly on *any* `ERROR:` or `SCRIPT ERROR:` line, it may surface pre-existing Godot warnings—fix those first so future AI commits have a clean gate.
+
+---
+
+## Using Other AI Agents, CLIs & Godot MCP
+
+This workflow is tuned for **Gemini (Planner) + Antigravity IDE (Builder)**, but the core architecture—`AGENTS.md` + `plans/HANDOFF.md` + `tools/run_tests.py`—is plain Markdown and Python, so you can plug in almost any coding agent or Godot tooling:
+
+### Plugging in Other Agents
+
+| Agent / Tool | How to Wire It Up |
+| :--- | :--- |
+| **Antigravity IDE** *(default)* | Reads `AGENTS.md`, `.agents/skills/`, and `plans/HANDOFF.md` natively. Type **`go`** to run the Active Batch. |
+| **Antigravity CLI (`agy`)** | Shares the same core engine and rules as Antigravity IDE. Run `agy` in your project folder and type **`go`**, or script unattended runs with `agy -p "..."` using your preferred CLI mode (`default`, `accept-edits`, `auto`). |
+| **Claude Code** | Add a 2-line `CLAUDE.md` at the repo root (`Read AGENTS.md first. Execute the Active Batch in plans/HANDOFF.md and verify with python tools/run_tests.py.`) so `AGENTS.md` stays the single source of truth. |
+| **Cursor / Windsurf** | Point `.cursor/rules/` (or `.windsurfrules`) at `AGENTS.md` instead of duplicating rules—keeps doc budgets tight and prevents drift. |
+| **GitHub Copilot / Codex / OpenCode** | `.github/copilot-instructions.md` is already wired to `AGENTS.md`; Codex and OpenCode read `AGENTS.md` directly. |
+| **Any Planner AI** *(Gemini, Claude, ChatGPT)* | Any chat model can act as the Planner: have it write small numbered plans in `plans/` and set `plans/HANDOFF.md` to `READY_FOR_AG`, then hand off to your coding agent. |
+
+### Pairing with Godot MCP, Skills Plugins & Asset Generators
+
+- **Godot MCP servers (e.g., Godot MCP Pro):** Complementary to this template. This repo uses a **headless CLI-first** verification gate (`tools/run_tests.py` + `tools/capture_screenshots.py`, no editor required), while MCP plugins let your agent edit scenes live in the Godot editor and inspect runtime state. Keep `plans/HANDOFF.md` + `tools/run_tests.py` as your commit gate on top of MCP edits. *(Windows tip: if the Godot editor is open via MCP, run `python tools/run_tests.py --skip-import` to avoid `.godot/` import lock contention.)*
+- **Godot skills plugins (e.g., GodotPrompter):** Compatible alongside `.agents/skills/godot4/SKILL.md`. Let external skill packs provide general Godot 4 patterns while keeping `AGENTS.md` and `docs/GODOT_GOTCHAS.md` focused on your project's design invariants, controller focus rules, and Steam/export guardrails.
+- **Asset generation (e.g., Gemini / Nano Banana):** Generating art or audio with Gemini *during planning* and staging files in the repo before handing off `plans/HANDOFF.md` is the intended pattern—it keeps the coding agent focused purely on GDScript and scenes. If you're shipping on Steam and want to avoid Steam's Pre-Generated AI disclosure for v1 store art, `tools/build_brand_assets.py` generates clean programmatic icons and capsules from `brand.json`.
+
+---
+
 ## The 4 Human Gates
 
 AI handles the plumbing; you make the creative calls at four short checkpoints:

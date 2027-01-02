@@ -6,7 +6,7 @@
 
 `godot-template` is a **reusable Godot 4.8 seed-to-ship starter repository** distilled from building and shipping a complete Steam game from initial prototype to release. Its purpose is to let every new game start with production-grade guardrails, headless testing, controller verification, GPU screenshot capture, and a decoupled AI planning/execution workflow already wired in—so human effort stays focused on **game feel, creative direction, and release sign-off** instead of rebuilding plumbing.
 
-- **It IS:** A genre-agnostic, controller-first, Steam-ready Godot 4.8 foundation (`gl_compatibility`, `1280×800` `canvas_items`/`expand` for Steam Deck 16:10 + ultrawide `21:9`/`32:9`).
+- **It IS:** A genre-agnostic, controller-first, Steam-ready Godot 4.8 foundation (`gl_compatibility`, `1280×800` `canvas_items`/`expand` for Steam Deck 16:10 + ultrawide `21:9`/`32:9`) that works for new games, retrofits cleanly into existing Godot 4 projects (see `README.md` Track C), and plugs into Antigravity IDE, Antigravity CLI (`agy`), Claude Code, Cursor, Codex, Copilot, or Godot MCP setups.
 - **It is NOT:** A place to build a specific game. Always copy/clone it into a fresh repo (`<game-slug>`), delete `.template_sentinel`, and run `git init -b main` (or use GitHub's **"Use this template"** button) before customizing `SEED.md` or `brand.json`.
 
 ## 2. The Seed-to-Ship Workflow Architecture
