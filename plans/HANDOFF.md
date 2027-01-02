@@ -3,20 +3,19 @@
 Rolling task queue (`<= 3 KB` budget enforced by `tools/run_tests.py`). Rotate older summaries into [`HISTORY.md`](HISTORY.md).
 
 - **Status:** `IDLE` (`IDLE` | `READY_FOR_AG` | `IN_PROGRESS` | `READY_FOR_REVIEW` | `NEEDS_FIX`)
-- **Active Batch (1 plan per AG chat):** None
+- **Active Batch (1 plan per chat):** None
 - **Up Next (Held for Review Gate):** None
-- **Last Updated By:** Template Update (`2027-01-02`) — Enforce 1 plan per Active Batch / AG chat
+- **Last Updated By:** Template Update (`2027-01-02`) — Sequential handoff + automated plan-sizing/release gates
 
 ## Batch Rules (Antigravity IDE)
-- Keep **Active Batch** strictly to **1 plan per Antigravity IDE chat** — even for sequential lettered subplans (`0XXa`, `0XXb`). Hold remaining subplans in **Up Next** until the active plan is reviewed and approved, so every AG chat stays compact and saves tokens (1 verified commit per plan; run `python tools/run_tests.py` + `capture_screenshots.py` for UI/visual edits). Stop and hand back if a plan fails or hits a blocker.
-- Reuse any pre-staged assets created by the Planner (listed in each plan) instead of regenerating them, keeping AG tokens focused on code and verification.
-- Never auto-start **Up Next** plans. On completion, replace **Latest Summary** below (moving prior entries to `plans/HISTORY.md`), roll any out-of-scope **"Also Consider"** observations (edge cases, polish ideas, UX tweaks, tech debt, or follow-up risks spotted while coding) into **Review Notes** tagged `Also Consider (AG):` (clearing any resolved prior notes), set `READY_FOR_REVIEW`, commit, and run standalone `git push`. Move approved plans to `plans/completed/`.
+- Keep **Active Batch** strictly to **1 plan/chat** (never auto-start **Up Next**; strictly sequential turns — no tandem runs).
+- Implement the active plan, update any listed ripple-effect docs/screenshot scripts, run `python tools/run_tests.py` (and `python tools/capture_screenshots.py` if visual/UI changed), rotate the previous summary into `plans/HISTORY.md`, log out-of-scope observations as `Also Consider (AG):` in **Review Notes**, set `READY_FOR_REVIEW`, commit, and run standalone `git push`.
 
 ## Review Rules (Planner)
-- During `READY_FOR_REVIEW`, explicitly triage every `Also Consider (AG):` bullet in **Review Notes** so nothing is dropped: (1) fix now (`NEEDS_FIX` or a new numbered plan), (2) defer to `plans/ROADMAP.md`, (3) record as a guardrail/gotcha (`AGENTS.md` / `docs/GODOT_GOTCHAS.md` / ADR), or (4) explicitly dismiss with a brief reason. Clear resolved notes once triaged to stay under `3 KB`.
+- During `READY_FOR_REVIEW`, triage every `Also Consider (AG):` bullet, archive approved plans to `plans/completed/`, clear resolved notes (`<= 3 KB`), and queue the next single plan.
 
 ## Latest Summary
 - *(Latest completed batch summary goes here with commit SHAs and `python tools/run_tests.py` results.)*
 
 ## Review Notes
-- *(Planner `NEEDS_FIX` directives, or AG `Also Consider (AG):` follow-ups for Planner triage during `READY_FOR_REVIEW`. Clear once triaged.)*
+- *(Planner `NEEDS_FIX` directives or `Also Consider (AG):` follow-ups. Clear once triaged.)*

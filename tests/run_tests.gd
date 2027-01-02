@@ -1,6 +1,8 @@
 extends SceneTree
 
 ## Headless unit test suite for godot-template.
+## As tests grow, split domain groups into RefCounted modules under `tests/suites/*.gd`
+## (~200-450 lines each; auto-audited by `tools/run_tests.py`).
 ## Run via: python tools/run_tests.py (or --skip-import during iteration).
 
 var _checks: int = 0

@@ -1,6 +1,7 @@
 .godot/
 builds/
 raw_videos/
+*.translation
 *.tmp
 __pycache__/
 *.pyc
