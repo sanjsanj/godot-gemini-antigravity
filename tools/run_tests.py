@@ -215,6 +215,12 @@ def main() -> int:
             break
 
     print(f"\nTotal headless runtime: {total_sec:.2f}s")
+    if all_ok:
+        try:
+            import check_template_update
+            check_template_update.maybe_nudge(quiet_if_fresh=True)
+        except Exception:
+            pass
     return 0 if all_ok else 1
 
 

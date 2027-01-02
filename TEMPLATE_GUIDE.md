@@ -25,6 +25,7 @@ Every file in this template maps to a specific stage in a repeatable 5-phase lif
 | `tools/build_brand_assets.py` | Programmatic v1 brand assets | Generates vector/math brand assets from `brand.json` with zero pre-generated AI art (avoiding Steam's Pre-Generated AI disclosure). |
 | `docs/` (`ARCHITECTURE.md`, `STEAM_RELEASE_CHECKLIST.md`) | Living documentation | Keeps architecture and Steam launch requirements synchronized with the code. |
 | `.template_sentinel` | In-place edit guard | Signals to AI agents and `tools/run_tests.py` that this folder is the live template, blocking accidental game-specific edits. |
+| `.template_version.json` + `tools/check_template_update.py` | Weekly upstream update nudge | Tracks `synced_commit` and non-blockingly nudges template-derived projects once every 7 days when upstream template commits land (`--changelog`, `--mark-synced`, `--snooze`). Auto-skips when `.template_sentinel` exists. |
 
 ### The 4 Human Gates
 1. **Gate 1 — Vertical Slice (5 min):** Play the greybox core loop (`Plans 001–004`). Confirm the core mechanic feels good before investing in content or polish.
